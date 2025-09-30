@@ -1,0 +1,6 @@
+{
+  "name": "@integracion/api",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js"
+}

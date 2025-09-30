@@ -1,0 +1,43 @@
+{
+  "name": "integracion-futbol-gesdep",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "postinstall": "npx playwright install --with-deps || true",
+    "dev:web": "tsx watch api/src/server.ts",
+    "dev:worker": "tsx watch workers/src/worker.ts",
+    "build": "tsc -b",
+    "lint": "eslint .",
+    "db:push": "prisma db push",
+    "start:web": "node api/dist/server.js",
+    "start:worker": "node workers/dist/worker.js"
+  },
+  "dependencies": {
+    "@bullmq/pro": "^3.15.2",
+    "bullmq": "^5.6.1",
+    "cheerio": "^1.0.0-rc.12",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "googleapis": "^131.0.0",
+    "ioredis": "^5.4.1",
+    "pino": "^9.3.2",
+    "pino-http": "^9.0.0",
+    "@prisma/client": "^5.20.0",
+    "playwright": "^1.47.2"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.12.12",
+    "eslint": "^9.9.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-import": "^2.29.1",
+    "prettier": "^3.3.2",
+    "prisma": "^5.20.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.5.4"
+  }
+}
