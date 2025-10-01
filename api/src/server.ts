@@ -1,8 +1,10 @@
 import 'dotenv/config';
 import express from 'express';
 import pinoHttp from 'pino-http';
-import { basicAuth } from './util/auth.js';
+
 import { jobsRouter } from './routes/jobs.js';
+import { basicAuth } from './util/auth.js';
+
 
 const app = express();
 app.use(express.json());
