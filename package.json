@@ -16,7 +16,8 @@
     "lint:fix": "eslint . --fix",
     "db:push": "prisma db push",
     "start:web": "node api/dist/server.js",
-    "start:worker": "node workers/dist/worker.js"
+    "start:worker": "node workers/dist/worker.js",
+    "typecheck": "tsc -b --noEmit"
   },
   "dependencies": {
     "@prisma/client": "^5.20.0",

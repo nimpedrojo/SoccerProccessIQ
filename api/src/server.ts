@@ -1,10 +1,15 @@
+// api/src/server.ts
 import 'dotenv/config';
 import express from 'express';
 import pinoHttp from 'pino-http';
-
-import { jobsRouter } from './routes/jobs.js';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { basicAuth } from './util/auth.js';
+import { jobsRouter } from './routes/jobs.js';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const PUBLIC_DIR = path.resolve(__dirname, '../public'); // 👈 api/public
 
 const app = express();
 app.use(express.json());
@@ -12,10 +17,13 @@ app.use(pinoHttp());
 
 app.get('/health', (_, res) => res.json({ ok: true }));
 
-// Panel mínimo (auth básica)
-app.use('/panel', basicAuth, express.static('public'));
+// Sirve el index del panel
+app.use('/panel', basicAuth, express.static(PUBLIC_DIR));
+// (opcional) asegura el index en /panel (sin /index.html)
+app.get('/panel', basicAuth, (_req, res) => {
+  res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
+});
 
-// API de jobs
 app.use('/jobs', jobsRouter);
 
 const port = Number(process.env.PORT ?? 3000);
