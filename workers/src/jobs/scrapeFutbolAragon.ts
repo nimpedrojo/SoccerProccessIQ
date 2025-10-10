@@ -1,6 +1,6 @@
 import * as cheerio from 'cheerio';
 import { chromium, devices } from 'playwright';
-
+import { logger } from '../../../services/src/logger'
 /** Params de scraping */
 type Params = { temporada?: string; categoria?: string; jornada?: number };
 
@@ -21,7 +21,7 @@ export async function scrapeFutbolAragon(params: Params) {
   // TODO: espera de selectores reales de tabla de partidos
   const html = await page.content();
   const $ = cheerio.load(html);
-  console.log($); // placeholder
+  logger.info($); // placeholder
   // TODO: parseo real; devolver ejemplo por ahora
   const result = {
     meta: { ...params, fetchedAt: new Date().toISOString(), url },
