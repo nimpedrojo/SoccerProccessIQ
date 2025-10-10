@@ -3,7 +3,12 @@
   "private": true,
   "type": "module",
   "version": "0.1.0",
-  "workspaces": ["api", "workers", "services", "db"],
+  "workspaces": [
+    "api",
+    "workers",
+    "services",
+    "db"
+  ],
   "engines": {
     "node": ">=20"
   },
@@ -27,8 +32,9 @@
     "express": "^4.19.2",
     "googleapis": "^131.0.0",
     "ioredis": "^5.4.1",
-    "pino": "^9.3.2",
+    "pino": "^9.13.1",
     "pino-http": "^9.0.0",
+    "pino-pretty": "^13.1.2",
     "playwright": "^1.47.2"
   },
   "devDependencies": {

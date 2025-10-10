@@ -3,6 +3,7 @@ import { Worker, QueueEvents } from 'bullmq';
 import { createRedis } from '@integracion/services';
 
 import { scrapeFutbolAragon } from './jobs/scrapeFutbolAragon.js';
+import { logger } from '../../services/src/logger.js';
 
 const connection = createRedis();
 
@@ -14,5 +15,5 @@ new Worker('scrape.futbolaragon', async job => {
 }, { connection });
 
 const qe = new QueueEvents('scrape.futbolaragon', { connection });
-qe.on('completed', ({ jobId }) => console.log(`[scrape] completed ${jobId}`));
-qe.on('failed', ({ jobId, failedReason }) => console.error(`[scrape] failed ${jobId}: ${failedReason}`));
+qe.on('completed', ({ jobId }) => logger.info(`[scrape] completed ${jobId}`));
+qe.on('failed', ({ jobId, failedReason }) => logger.error({failedReason,jobId: jobId},'Error al procesar job'));
