@@ -1,10 +1,10 @@
 import 'dotenv/config';
 import { Worker, QueueEvents } from 'bullmq';
-import Redis from 'ioredis';
+import { createRedis } from '@integracion/services';
 
 import { scrapeFutbolAragon } from './jobs/scrapeFutbolAragon.js';
 
-const connection = new Redis(process.env.REDIS_URL ?? 'redis://localhost:6379');
+const connection = createRedis();
 
 new Worker('scrape.futbolaragon', async job => {
   if (job.name === 'scrape') {

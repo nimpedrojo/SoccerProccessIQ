@@ -2,5 +2,8 @@
   "name": "@integracion/services",
   "private": true,
   "type": "module",
-  "main": "dist/index.js"
+  "main": "dist/index.js",
+  "exports": {
+    ".": "./dist/index.js"
+  }
 }
