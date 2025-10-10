@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "version": "0.1.0",
+  "workspaces": ["api", "workers", "services", "db"],
   "engines": {
     "node": ">=20"
   },

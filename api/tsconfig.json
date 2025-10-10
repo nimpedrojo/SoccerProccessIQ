@@ -1,5 +1,10 @@
 {
   "extends": "../tsconfig.base.json",
-  "compilerOptions": { "outDir": "../api/dist", "rootDir": "src" },
+  "compilerOptions": {
+    "outDir": "../api/dist",
+    "rootDir": "src",
+    "composite": true
+  },
+  "references": [{ "path": "../services" }],
   "include": ["src"]
 }

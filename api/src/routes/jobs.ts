@@ -1,9 +1,9 @@
 import { Queue } from 'bullmq';
 import { Router } from 'express';
-import Redis from 'ioredis';
+import { createRedis } from '@integracion/services';
 
 const router = Router();
-const connection = new Redis(process.env.REDIS_URL ?? 'redis://localhost:6379');
+const connection =  createRedis();
 const scrapeQueue = new Queue('scrape.futbolaragon', { connection });
 
 router.post('/run', async (req, res) => {
