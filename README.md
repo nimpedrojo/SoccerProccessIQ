@@ -1,3 +1,3 @@
 # SoccerProccessIQ
 
-WIKI -- https://github.com/nimpedrojo/SoccerProccessIQ/wiki
+WIKI -- https://processiq-consulting.atlassian.net/wiki/spaces/SP/overview?homepageId=1409275
